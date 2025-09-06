@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tathoi & Jabalenur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+    .gradient-background {
+      background: linear-gradient(180deg, #ffd6e8 0%, #ffeaf4 50%, #ffffff 100%);
+    }
+
+    /* Text Gradient + Animation */
+    .fancy-text {
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(270deg, #ff4da6, #ff1a75, #e600ac, #ff3399, #ff66cc);
+      background-size: 1000% 1000%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite, floatText 3s ease-in-out infinite;
+      text-align: center;
+      text-shadow: 0px 0px 15px rgba(255, 20, 147, 0.6);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatText {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .cat {
+      font-size: 100px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Emoji rain */
+    .emoji {
+      position: absolute;
+      font-size: 30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="gradient-background">
+  <div class="flex items-center justify-center h-screen">
+    <div class="flex flex-col items-center p-4 text-center">
+      <div class="cat">🐱</div>
+      <h2 id="question" class="fancy-text my-4 text-3xl">
+        Tathoi, tumi ki amar jiboner shesh porjonto shathe thakbe? 💖
+      </h2>
+      <div class="flex gap-4 pt-[20px] items-center" id="buttons">
+        <button id="yesBtn"
+          class="bounce2 inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium hover:bg-green-400 min-h-12 min-w-[75px] px-4 py-2 bg-green-500 text-white transition">
+          Yes
+        </button>
+        <button id="noBtn"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium transition hover:bg-red-700 h-12 min-w-[75px] w-auto px-4 py-2 bg-red-500 text-white">
+          No
+        </button>
+      </div>
+      <h3 id="message" class="fancy-text mt-6 hidden text-2xl"></h3>
+    </div>
+  </div>
+
+  <footer class="absolute bottom-2 w-full text-center text-gray-600 text-sm">
+    Developer: <b>Jabalenur Khan</b>
+  </footer>
+
+  <script type="module">
+    import confetti from 'https://cdn.skypack.dev/canvas-confetti';
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+    const question = document.getElementById("question");
+    const buttons = document.getElementById("buttons");
+
+    let noClick = 0;
+    const noMessages = [
+      "Na dite parbe na... amar mon sudhu tomar kachei bondha hoyeche 🥺",
+      "Tathoi, ami tomake amar praner cheye beshi bhalobashi 💔",
+      "Tumi jodi na bolo, taholeo ami tomar hobei 😭",
+      "Tomar chara amar jiboner kono manei nei 💕",
+      "Ami kokhono tomake charbo na... sudhu tomar hote chai 😢"
+    ];
+
+    noBtn.addEventListener("click", () => {
+      if (noClick < noMessages.length) {
+        message.textContent = noMessages[noClick];
+        message.classList.remove("hidden");
+        noClick++;
+      }
+      const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+      const randomX = Math.random() * (screenWidth - noBtn.offsetWidth);
+      const randomY = Math.random() * (screenHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = ${randomX}px;
+      noBtn.style.top = ${randomY}px;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.textContent = "Tathoi 💖 Ami tomake amar jiboner thekeo beshi bhalobashi!";
+      message.textContent = "Amake kokhono thokabena na to? Amar shopno sudhu tumi... 🌹💕";
+      message.classList.remove("hidden");
+      buttons.style.display = "none";
+
+      confetti();
+
+      const emojis = ["❤","💕","🌹","😘","💘","💖","🐱"];
+      for (let i = 0; i < 30; i++) {
+        createEmoji(emojis[Math.floor(Math.random() * emojis.length)]);
+      }
+    });
+
+    function createEmoji(symbol) {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.textContent = symbol;
+      emoji.style.left = Math.random() * window.innerWidth + "px";
+      emoji.style.top = yesBtn.offsetTop + "px";
+      emoji.style.fontSize = Math.random() * 25 + 25 + "px";
+      emoji.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => { emoji.remove(); }, 5000);
+    }
+  </script>
+</body>
+</html>
